@@ -2,7 +2,7 @@
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.date <= new Date()))
     .sort((a, b) => +a.data.date - +b.data.date);
   return posts.map((post, i) => ({
     params: { slug: post.id },
