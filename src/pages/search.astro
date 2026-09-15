@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="search — avinash.dev">
+  <div class="section" style="margin-top:32px;">
+    <div class="section-label">Search</div>
+    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+    <div id="search"></div>
+    <script src="/pagefind/pagefind-ui.js" is:inline></script>
+    <script is:inline>
+      new PagefindUI({ element: '#search', showSubResults: true });
+    </script>
+  </div>
+</BaseLayout>

@@ -26,7 +26,7 @@ const { title, description = `${AUTHOR} — software engineer, HPC and performan
           <a href="/rss.xml">rss</a>
         </nav>
       </header>
-      <main><slot /></main>
+      <main data-pagefind-body><slot /></main>
       <footer class="site-footer">
         {FOOTER.map((f, i) => (
           <>{i > 0 && <span>·</span>}<a href={f.href}>{f.label}</a></>
