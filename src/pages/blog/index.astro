@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Entry from '../../components/Entry.astro';
+import { getCollection } from 'astro:content';
+const now = new Date();
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.date <= now))
+  .sort((a, b) => +b.data.date - +a.data.date);
+const years = [...new Set(posts.map((p) => p.data.date.getFullYear()))].sort((a, b) => b - a);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<BaseLayout title="blog — avinash.dev">
+  <div class="section" style="margin-top:32px;">
+    <div class="section-label">Writing</div>
+    {years.map((y) => {
+      const inYear = posts.filter((p) => p.data.date.getFullYear() === y);
+      return (
+        <>
+          <div class="year-head"><span>{y}</span><span>{inYear.length} posts</span></div>
+          {inYear.map((p) => (
+            <Entry date={fmt(p.data.date)} title={p.data.title} href={`/blog/${p.id}`} description={p.data.description} />
+          ))}
+        </>
+      );
+    })}
+  </div>
+</BaseLayout>
