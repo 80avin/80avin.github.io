@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('reading')).sort((a, b) => +b.data.dateFinished - +a.data.dateFinished);
+const years = [...new Set(items.map((i) => i.data.dateFinished.getFullYear()))].sort((a, b) => b - a);
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<BaseLayout title="reading — avinash.dev">
+  <div class="section" style="margin-top:32px;">
+    <div class="section-label">Reading log</div>
+    {years.map((y) => {
+      const inYear = items.filter((i) => i.data.dateFinished.getFullYear() === y);
+      return (
+        <>
+          <div class="year-head"><span>{y}</span><span>{inYear.length} items</span></div>
+          {inYear.map((i) => (
+            <div class="entry">
+              <div class="entry-date">
+                <span>{fmt(i.data.dateFinished)}</span>
+                <span class="tags">{[i.data.kind, ...i.data.topics].map((t) => <span class="tag">{t}</span>)}</span>
+              </div>
+              <div class="entry-title">{i.data.title} — {i.data.author}</div>
+              <div class="entry-desc">{i.data.takeaway}</div>
+            </div>
+          ))}
+        </>
+      );
+    })}
+  </div>
+</BaseLayout>
