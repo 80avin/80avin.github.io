@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import { SITE_URL } from '../consts.ts';
 
 export async function GET(context) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  const posts = (await getCollection('blog', ({ data }) => !data.draft && data.date <= new Date()))
     .sort((a, b) => +b.data.date - +a.data.date);
   return rss({
     title: 'avinash.dev',

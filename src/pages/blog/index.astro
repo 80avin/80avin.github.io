@@ -10,7 +10,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <BaseLayout title="blog — avinash.dev">
   <div class="section" style="margin-top:32px;">
-    <div class="section-label">Writing</div>
+    <h1 class="section-label">Writing</h1>
     {years.map((y) => {
       const inYear = posts.filter((p) => p.data.date.getFullYear() === y);
       return (

@@ -10,7 +10,7 @@ const links = [
 ---
 <div class="entry" style="display:flex;gap:16px;">
   {project.data.thumb
-    ? <img src={project.data.thumb} alt="" width="80" loading="lazy" style="border-radius:8px;flex-shrink:0;" />
+    ? <img src={project.data.thumb} alt={project.data.title} width="80" loading="lazy" style="border-radius:8px;flex-shrink:0;" />
     : <div aria-hidden="true" style="width:80px;height:60px;background:var(--pill);border-radius:8px;flex-shrink:0;"></div>}
   <div>
     <div class="entry-date"><span>{project.data.year} · {project.data.status}</span></div>

@@ -4,24 +4,28 @@ import Entry from '../components/Entry.astro';
 import ProjectEntry from '../components/ProjectEntry.astro';
 import { getCollection } from 'astro:content';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
+const now = new Date();
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.date <= now))
   .sort((a, b) => +b.data.date - +a.data.date)
   .slice(0, 5);
-const featured = (await getCollection('projects', ({ data }) => !data.draft && data.featured)).slice(0, 4);
+const featured = (await getCollection('projects', ({ data }) => !data.draft && data.featured))
+  .sort((a, b) => b.data.year - a.data.year)
+  .slice(0, 4);
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <BaseLayout title="avinash.dev">
+  <h1 class="sr-only">Avinash — writing and projects</h1>
   <p class="intro">Hi, I'm Avinash — SWE @ AMD, into HPC. I write about perf, systems, hardware, and occasional DIY / philosophy.</p>
   <section class="section">
-    <div class="section-label">Recent writing</div>
+    <h2 class="section-label">Recent writing</h2>
     {posts.map((p) => (
       <Entry date={fmt(p.data.date)} title={p.data.title} href={`/blog/${p.id}`} description={p.data.description} />
     ))}
-    <p style="font-size:13.5px;"><a href="/blog">All posts →</a></p>
+    <p style="font-size:13.5px;"><a href="/blog">view all →</a></p>
   </section>
   <section class="section">
-    <div class="section-label">Selected projects</div>
+    <h2 class="section-label">Selected projects</h2>
     {featured.map((p) => <ProjectEntry project={p} href={`/projects/${p.id}`} />)}
-    <p style="font-size:13.5px;"><a href="/projects">All projects →</a></p>
+    <p style="font-size:13.5px;"><a href="/projects">view all →</a></p>
   </section>
 </BaseLayout>

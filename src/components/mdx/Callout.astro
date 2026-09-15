@@ -1,7 +1,7 @@
 ---
 interface Props { type?: 'info' | 'warn' | 'result'; }
 const { type = 'info' } = Astro.props;
-const border: Record<string, string> = { info: 'var(--faint)', warn: '#b45309', result: '#15803d' };
+const border: Record<string, string> = { info: 'var(--faint)', warn: 'var(--callout-warn)', result: 'var(--callout-result)' };
 ---
 <aside style={`border-left:3px solid ${border[type]};padding:8px 14px;margin:20px 0;background:var(--pill);border-radius:0 8px 8px 0;font-size:15px;`}>
   <slot />

@@ -8,7 +8,7 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
 <BaseLayout title="notes — avinash.dev">
   <div class="section" style="margin-top:32px;">
-    <div class="section-label">Notes</div>
+    <h1 class="section-label">Notes</h1>
     {notes.map((n) => (
       <div class="entry">
         <div class="entry-date"><span>{fmt(n.data.date)}</span></div>

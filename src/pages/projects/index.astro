@@ -7,7 +7,7 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
 ---
 <BaseLayout title="projects — avinash.dev">
   <div class="section" style="margin-top:32px;">
-    <div class="section-label">Projects</div>
+    <h1 class="section-label">Projects</h1>
     {projects.map((p) => <ProjectEntry project={p} href={`/projects/${p.id}`} />)}
   </div>
 </BaseLayout>
