@@ -1,9 +1,9 @@
 ---
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { NAV, FOOTER, AUTHOR } from '../consts';
-interface Props { title: string; description?: string; }
-const { title, description = `${AUTHOR} — software engineer, HPC and performance.` } = Astro.props;
+import { NAV, FOOTER, AUTHOR, SITE_URL } from '../consts';
+interface Props { title: string; description?: string; url?: string; }
+const { title, description = `${AUTHOR} — software engineer, HPC and performance.`, url = SITE_URL } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -11,6 +11,10 @@ const { title, description = `${AUTHOR} — software engineer, HPC and performan
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>

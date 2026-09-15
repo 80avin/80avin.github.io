@@ -1,5 +1,6 @@
 ---
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { SITE_URL } from '../../consts';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const projects = await getCollection('projects', ({ data }) => !data.draft);
@@ -8,6 +9,6 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 ---
-<ArticleLayout title={project.data.title} date={`${project.data.year} · ${project.data.status}`} tags={project.data.tags}>
+<ArticleLayout title={project.data.title} date={`${project.data.year} · ${project.data.status}`} tags={project.data.tags} description={project.data.description} url={`${SITE_URL}/projects/${project.id}`}>
   <Content />
 </ArticleLayout>

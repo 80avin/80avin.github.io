@@ -15,8 +15,7 @@
     "new:blog": "bun scripts/new.mjs blog",
     "new:note": "bun scripts/new.mjs note",
     "new:project": "bun scripts/new.mjs project",
-    "new:reading": "bun scripts/new.mjs reading",
-    "postinstall": "bunx pagefind --help > /dev/null 2>&1 || true"
+    "new:reading": "bun scripts/new.mjs reading"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
@@ -25,7 +24,7 @@
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.3.2",
-    "katex": "^0.18.7",
+    "katex": "0.16.11",
     "mermaid": "^12.0.0",
     "pagefind": "^1.5.2",
     "rehype-katex": "^7.0.1",

@@ -35,7 +35,7 @@ const projects = defineCollection({
     thumb: z.string().optional(),
     github: z.url().optional(),
     demo: z.url().optional(),
-    writeup: z.string().optional(),
+    writeup: z.string().refine((s) => /^(https?:\/\/|\/[^ ]*)$/.test(s), { message: 'writeup must be an absolute URL or site-relative path' }).optional(),
     draft: z.boolean().default(false),
     featured: z.boolean().default(false),
   }),
@@ -50,6 +50,7 @@ const reading = defineCollection({
     kind: z.enum(['book', 'paper', 'blog', 'manual', 'video']),
     topics: z.array(z.string()).default([]),
     takeaway: z.string().min(1),
+    draft: z.boolean().default(false),
   }),
 });
 
