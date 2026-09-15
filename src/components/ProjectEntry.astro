@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; href: string; }
+const { project, href } = Astro.props;
+const links = [
+  project.data.github && ['github', project.data.github],
+  project.data.demo && ['demo', project.data.demo],
+  project.data.writeup && ['writeup', project.data.writeup],
+].filter(Boolean) as [string, string][];
+---
+<div class="entry" style="display:flex;gap:16px;">
+  {project.data.thumb
+    ? <img src={project.data.thumb} alt="" width="80" loading="lazy" style="border-radius:8px;flex-shrink:0;" />
+    : <div aria-hidden="true" style="width:80px;height:60px;background:var(--pill);border-radius:8px;flex-shrink:0;"></div>}
+  <div>
+    <div class="entry-date"><span>{project.data.year} · {project.data.status}</span></div>
+    <div class="entry-title" style="font-size:18px;"><a href={href}>{project.data.title}</a></div>
+    <div class="entry-desc" style="font-size:14px;">{project.data.description}</div>
+    <div style="font-size:12.5px;color:var(--faint);margin-top:5px;">
+      <span class="tags" style="display:inline-flex;margin-right:8px;">
+        {project.data.tags.map((t) => <span class="tag">{t}</span>)}
+      </span>
+      {links.map(([label, url], i) => (
+        <>{i > 0 && ' · '}<a href={url}>{label} →</a></>
+      ))}
+    </div>
+  </div>
+</div>

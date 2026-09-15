@@ -1,0 +1,9 @@
+---
+interface Props { date: string; title: string; href: string; description?: string; metaRight?: string; }
+const { date, title, href, description, metaRight } = Astro.props;
+---
+<div class="entry">
+  <div class="entry-date"><span>{date}</span>{metaRight && <span>{metaRight}</span>}</div>
+  <div class="entry-title"><a href={href}>{title}</a></div>
+  {description && <div class="entry-desc">{description}</div>}
+</div>

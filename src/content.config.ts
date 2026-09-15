@@ -36,6 +36,7 @@ const projects = defineCollection({
     github: z.string().url().optional(),
     demo: z.string().url().optional(),
     writeup: z.string().optional(),
+    draft: z.boolean().default(false),
     featured: z.boolean().default(false),
   }),
 });
