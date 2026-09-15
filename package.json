@@ -11,6 +11,11 @@
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",
+    "test": "bun test scripts/",
+    "new:blog": "bun scripts/new.mjs blog",
+    "new:note": "bun scripts/new.mjs note",
+    "new:project": "bun scripts/new.mjs project",
+    "new:reading": "bun scripts/new.mjs reading",
     "postinstall": "bunx pagefind --help > /dev/null 2>&1 || true"
   },
   "dependencies": {
