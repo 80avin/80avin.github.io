@@ -5,5 +5,29 @@ description: "Why naive pointer-chasing lies on Zen 5, and a 30-line fix that ma
 tags: [perf, x86, benchmarking]
 featured: true
 ---
+import Callout from '../../components/mdx/Callout.astro';
+import BenchTable from '../../components/mdx/BenchTable.astro';
+import Figure from '../../components/mdx/Figure.astro';
+import Details from '../../components/mdx/Details.astro';
 
 Seed post — replace with the real article. Pointer-chasing measures what you ask it to, and on Zen 5 the default question is wrong.
+
+<Callout type="result">
+Honest pointer-chasing on Zen 5 reports ~12 ns for an L1 hit once prefetch noise is removed.
+</Callout>
+
+<BenchTable caption="Table 1. Pointer-chasing latency by cache level on Zen 5 (illustrative).">
+
+| Level | Latency (ns) | Size |
+| --- | --- | --- |
+| L1 | 12 | 48 KiB |
+| L2 | 28 | 1 MiB |
+| L3 | 95 | 32 MiB |
+
+</BenchTable>
+
+<Figure src="/favicon.svg" alt="Placeholder figure for the Zen 5 post" caption="Figure 1. Placeholder until the real die-shot diagram lands." />
+
+<Details title="Measurement setup">
+30-line pointer-chasing loop, huge pages enabled, frequency pinned, 200 warmup iterations before sampling.
+</Details>
