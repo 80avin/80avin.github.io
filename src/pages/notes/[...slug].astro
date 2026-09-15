@@ -7,8 +7,9 @@ export async function getStaticPaths() {
 }
 const { note } = Astro.props;
 const { Content } = await render(note);
+const hasMath = note.body?.includes('$') ?? false;
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<ArticleLayout title={note.data.title} date={fmt(note.data.date)} tags={note.data.tags}>
+<ArticleLayout title={note.data.title} date={fmt(note.data.date)} tags={note.data.tags} hasMath={hasMath}>
   <Content />
 </ArticleLayout>

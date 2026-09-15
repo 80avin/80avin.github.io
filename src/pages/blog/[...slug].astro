@@ -15,8 +15,9 @@ export async function getStaticPaths() {
 }
 const { post, prev, next } = Astro.props;
 const { Content } = await render(post);
+const hasMath = post.body?.includes('$') ?? false;
 const fmt = (d: Date) => d.toISOString().slice(0, 10);
 ---
-<ArticleLayout title={post.data.title} date={fmt(post.data.date)} tags={post.data.tags} prev={prev} next={next}>
+<ArticleLayout title={post.data.title} date={fmt(post.data.date)} tags={post.data.tags} prev={prev} next={next} hasMath={hasMath}>
   <Content />
 </ArticleLayout>

@@ -1,0 +1,10 @@
+---
+interface Props { chart: string; }
+const { chart } = Astro.props;
+---
+<pre class="mermaid" data-chart={chart} style="text-align:center;">{chart}</pre>
+<script>
+  import mermaid from 'mermaid';
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' });
+  await mermaid.run({ querySelector: '.mermaid' });
+</script>
