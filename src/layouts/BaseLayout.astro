@@ -1,0 +1,37 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { NAV, FOOTER, AUTHOR } from '../consts';
+interface Props { title: string; description?: string; }
+const { title, description = `${AUTHOR} — software engineer, HPC and performance.` } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <strong><a href="/">avinash.dev</a></strong>
+        <nav class="site-nav">
+          {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+          <ThemeToggle />
+          <a href="/search">search</a>
+          <a href="/rss.xml">rss</a>
+        </nav>
+      </header>
+      <main><slot /></main>
+      <footer class="site-footer">
+        {FOOTER.map((f, i) => (
+          <>{i > 0 && <span>·</span>}<a href={f.href}>{f.label}</a></>
+        ))}
+      </footer>
+    </div>
+  </body>
+</html>
