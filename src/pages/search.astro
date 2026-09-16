@@ -4,11 +4,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="search — avinash.dev">
   <div class="section" style="margin-top:32px;">
     <h1 class="section-label">Search</h1>
-    <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
-    <div id="search"></div>
-    <script src="/pagefind/pagefind-ui.js" is:inline></script>
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <pagefind-searchbox></pagefind-searchbox>
+    <p id="search-unavailable" hidden style="font-size:14px;color:var(--faint);">
+      Search index not found. Search is built at build time — run
+      <code>bun run build &amp;&amp; bun run preview</code> and open this page there.
+    </p>
+    <script id="pf-component-ui" src="/pagefind/pagefind-component-ui.js" type="module" is:inline></script>
     <script is:inline>
-      new PagefindUI({ element: '#search', showSubResults: true });
+      document.getElementById('pf-component-ui').addEventListener('error', () => {
+        document.getElementById('search-unavailable').hidden = false;
+      });
     </script>
   </div>
 </BaseLayout>
