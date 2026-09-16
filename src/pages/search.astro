@@ -2,10 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout title="search — avinash.dev">
-  <div class="section" style="margin-top:32px;">
+  <div class="section" style="margin-top:32px;" data-pagefind-ignore>
     <h1 class="section-label">Search</h1>
     <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <div style="--pf-searchbox-max-width: initial;">
     <pagefind-searchbox></pagefind-searchbox>
+    </div>
     <p id="search-unavailable" hidden style="font-size:14px;color:var(--faint);">
       Search index not found. Search is built at build time — run
       <code>bun run build &amp;&amp; bun run preview</code> and open this page there.
