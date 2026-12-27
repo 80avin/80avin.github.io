@@ -1,0 +1,1 @@
+import{t as e}from"./phaloni-gdgj-devfest-av5oR7b7.js";e();

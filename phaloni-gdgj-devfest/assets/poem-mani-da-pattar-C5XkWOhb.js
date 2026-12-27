@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-CGguqr29.js";var t;function e(){return(e=n((()=>{t=`/assets/poem-mani-da-pattar-CBUcs-HW.png`})))()}export{t as n,e as t};
