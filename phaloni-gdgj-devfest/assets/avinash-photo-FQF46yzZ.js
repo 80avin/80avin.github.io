@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-CGguqr29.js";var t;function e(){return(e=n((()=>{t=`/phaloni-gdgj-devfest/assets/avinash-photo-Dq4l_g1y.jpg`})))()}export{e as n,t};

@@ -1,1 +1,0 @@
-import{n}from"./rolldown-runtime-CGguqr29.js";var t;function e(){return(e=n((()=>{t=`/assets/poem-shaer-paelo-pael-ge-pg1-DrFEjKSE.jpg`})))()}export{t as n,e as t};

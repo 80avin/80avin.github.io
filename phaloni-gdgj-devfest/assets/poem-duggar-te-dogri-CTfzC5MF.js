@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-CGguqr29.js";var t;function e(){return(e=n((()=>{t=`/phaloni-gdgj-devfest/assets/poem-duggar-te-dogri-CH-nEfG_.png`})))()}export{t as n,e as t};
