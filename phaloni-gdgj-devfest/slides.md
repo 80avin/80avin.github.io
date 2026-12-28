@@ -284,7 +284,7 @@ class: tone-stop0
       सरीक दिन्दे नइयों जीन, सारी खूसी लई जमीन,<br>
       नइयों खान नइयों पीन, जन्दा दालती दरौड़दा !
     </div>
-    <p class="gloss">“The porter's lot: give everything, keep nothing, keep running.”</p>
+    <p class="gloss">“A court affair: paternal kin took his land and won't let him live — satire on his court ordeal.”</p>
   </div>
 </div>
 
